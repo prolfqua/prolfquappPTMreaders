@@ -22,17 +22,33 @@ parse_site_index <- function(index) {
   data.frame(modAA = modAA, posInProtein = pos, stringsAsFactors = FALSE)
 }
 
-#' get report.tsv and fasta file location in folder
+#' Locate a FragPipe combined site table, FASTA and manifest in a folder
+#'
+#' FragPipe writes one `combined_site_<residues>_<mass>.tsv` per localised
+#' modification, all in the same format: `combined_site_STY_79.9663.tsv` for
+#' phosphorylation, `combined_site_K_100.0160.tsv` for succinylation. A FragPipe
+#' output folder also holds the tables of the variable modifications (methionine
+#' oxidation, N-terminal acetylation), so the folder given here must contain
+#' only the table to analyse.
+#'
 #' @param path directory path to search for files
-#' @return list with paths to data and fasta
+#' @return list with paths to data, fasta and fp.manifest
 #' @export
 get_FP_combined_STY_files <- function(path) {
   psm_file <- dir(
     path = path,
-    pattern = "^combined_site_STY_.+\\.tsv",
+    pattern = "^combined_site_.+\\.tsv$",
     recursive = TRUE,
     full.names = TRUE
   )
+  if (length(psm_file) > 1) {
+    stop(
+      "Expected one combined_site_*.tsv in '",
+      path,
+      "', found ",
+      paste(basename(psm_file), collapse = ", ")
+    )
+  }
   fasta.files <- grep(
     "*.fasta$|*.fas$",
     dir(path = path, recursive = TRUE, full.names = TRUE),
@@ -54,8 +70,8 @@ get_FP_combined_STY_files <- function(path) {
 }
 
 
-#' reads combined_site_STY file and converts to long format.
-#' @param file path to combined_site_STY file
+#' reads a FragPipe combined_site file and converts to long format.
+#' @param file path to a combined_site_*.tsv file
 #' @return tidy data table
 #' @export
 #'

@@ -1,6 +1,7 @@
 # prolfquappPTMreaders 0.3.0
 
 - Withdrawn: the site readers fill `qValue` again, not `identification_confidence`, and no longer floor it, matching prolfqua main; the work continues on a separate development branch.
+- The FragPipe `FP_combined_STY` reader reads any `combined_site_*.tsv`, not only `combined_site_STY_*.tsv`, so site tables of other localised modifications, such as lysine succinylation (`combined_site_K_100.0160.tsv`), go through the same reader. The input folder must hold exactly one site table; with several it stops and names them, where a full FragPipe output folder would otherwise mix in the methionine-oxidation and N-terminal-acetylation sites.
 - Splits the site keys with prolfquapp's `separate_hierarchy()`, which moved there from prolfqua 1.9.5; requires prolfquapp >= 2.11.2.
 - The MSstats site reader no longer adds an `isotopeLabel` column or sets the isotope label; prolfqua 1.9.5 is label-free only.
 - The FragPipe `combined_site_STY` reader hands over the best localization probability (`BLP`) of each site again. It was lost when the site annotation was reduced to protein level and not restored when the per-site annotation came back.

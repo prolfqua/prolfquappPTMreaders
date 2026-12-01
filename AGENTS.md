@@ -40,7 +40,7 @@ The package handles four PTM data sources (see `R/prolfqua_preprocess_functions.
 |--------|--------------|--------|--------|
 | FP_multisite | `abundance_multi-site_None.tsv` | `preprocess_FP_multi_site.R` | FragPipe |
 | FP_singlesite | `abundance_single-site_None.tsv` | `preprocess_FP_multi_site.R` | FragPipe |
-| FP_combined_STY | `combined_site_STY_*.tsv` | `preprocess_FP_combined_STY.R` | FragPipe |
+| FP_combined_STY | `combined_site_*.tsv` (one per folder) | `preprocess_FP_combined_STY.R` | FragPipe |
 | BGS_site | `Report*.tsv` | `preprocess_BGS_site.R` | Spectronaut |
 
 ## Architecture

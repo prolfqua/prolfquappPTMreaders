@@ -2,7 +2,7 @@
 % Please edit documentation in R/preprocess_FP_combined_STY.R
 \name{get_FP_combined_STY_files}
 \alias{get_FP_combined_STY_files}
-\title{get report.tsv and fasta file location in folder}
+\title{Locate a FragPipe combined site table, FASTA and manifest in a folder}
 \usage{
 get_FP_combined_STY_files(path)
 }
@@ -10,8 +10,13 @@ get_FP_combined_STY_files(path)
 \item{path}{directory path to search for files}
 }
 \value{
-list with paths to data and fasta
+list with paths to data, fasta and fp.manifest
 }
 \description{
-get report.tsv and fasta file location in folder
+FragPipe writes one `combined_site_<residues>_<mass>.tsv` per localised
+modification, all in the same format: `combined_site_STY_79.9663.tsv` for
+phosphorylation, `combined_site_K_100.0160.tsv` for succinylation. A FragPipe
+output folder also holds the tables of the variable modifications (methionine
+oxidation, N-terminal acetylation), so the folder given here must contain
+only the table to analyse.
 }

@@ -2,16 +2,16 @@
 % Please edit documentation in R/preprocess_FP_combined_STY.R
 \name{read_combined_STY_file}
 \alias{read_combined_STY_file}
-\title{reads combined_site_STY file and converts to long format.}
+\title{reads a FragPipe combined_site file and converts to long format.}
 \usage{
 read_combined_STY_file(file)
 }
 \arguments{
-\item{file}{path to combined_site_STY file}
+\item{file}{path to a combined_site_*.tsv file}
 }
 \value{
 tidy data table
 }
 \description{
-reads combined_site_STY file and converts to long format.
+reads a FragPipe combined_site file and converts to long format.
 }
