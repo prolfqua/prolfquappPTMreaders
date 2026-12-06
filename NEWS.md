@@ -1,3 +1,7 @@
+# prolfquappPTMreaders 0.3.1
+
+- The BGS example script calls prolfqua's lowercase getter `get_plotter()`; requires prolfqua >= 1.11.0.
+
 # prolfquappPTMreaders 0.3.0
 
 - Withdrawn: the site readers fill `qValue` again, not `identification_confidence`, and no longer floor it, matching prolfqua main; the work continues on a separate development branch.

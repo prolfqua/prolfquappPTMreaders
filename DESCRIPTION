@@ -1,7 +1,7 @@
 Package: prolfquappPTMreaders
 Type: Package
 Title: prolfquapp Preprocess Functions for FP PTM Outputs
-Version: 0.3.0
+Version: 0.3.1
 Authors@R: c(
     person("Witold E.", "Wolski", email = "wew@fgcz.ethz.ch", role = c("aut", "cre")))
 Maintainer: Witold E. Wolski <wew@fgcz.ethz.ch>
@@ -12,7 +12,7 @@ Encoding: UTF-8
 Imports:
     dplyr,
     logger,
-    prolfqua,
+    prolfqua (>= 1.11.0),
     prolfquapp (>= 2.11.2),
     readr,
     rlang,
