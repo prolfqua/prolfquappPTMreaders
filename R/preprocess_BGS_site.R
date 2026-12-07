@@ -184,9 +184,8 @@ preprocess_BGS_site <- function(
   config$hierarchy_depth <- 2
 
   # Preprocess data - setup analysis
-  adata <- prolfqua::setup_analysis(site_long, config)
-  lfqdata <- prolfqua::LFQData$new(adata, config)
-  lfqdata$remove_small_intensities(threshold = 1)
+  lfqdata <- prolfqua::build_lfqdata(site_long, config)
+  lfqdata <- lfqdata$remove_small_intensities(threshold = 1)
 
   # Count peptides per protein
   nrPep_exp <- site_long |>

@@ -197,9 +197,8 @@ preprocess_FP_multi_site <- function(
   config$hierarchy_depth <- 2
 
   # Preprocess data - aggregate proteins.
-  adata <- prolfqua::setup_analysis(multiSite_long, config)
-  lfqdata <- prolfqua::LFQData$new(adata, config)
-  lfqdata$remove_small_intensities(threshold = 1)
+  lfqdata <- prolfqua::build_lfqdata(multiSite_long, config)
+  lfqdata <- lfqdata$remove_small_intensities(threshold = 1)
 
   nrPep_exp <- multiSite_long |>
     dplyr::select(Protein, Peptide) |>

@@ -159,10 +159,8 @@ preprocess_MSSTATS_site <- function(
   config$hierarchy[["site"]] <- c("Index", "Peptide")
   config$set_response("Intensity")
   config$hierarchy_depth <- 2
-
-  adata <- prolfqua::setup_analysis(site_long, config)
-  lfqdata <- prolfqua::LFQData$new(adata, config)
-  lfqdata$remove_small_intensities(threshold = 1)
+  lfqdata <- prolfqua::build_lfqdata(site_long, config)
+  lfqdata <- lfqdata$remove_small_intensities(threshold = 1)
 
   nrPep_exp <- site_long |>
     dplyr::select("Protein", "Peptide") |>

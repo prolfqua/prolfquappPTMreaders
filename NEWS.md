@@ -1,3 +1,7 @@
+# prolfquappPTMreaders 0.3.2
+
+- Requires prolfqua >= 1.12.0: the site readers build their data with `prolfqua::build_lfqdata()` and keep the result of `remove_small_intensities()`, which now returns a new object.
+
 # prolfquappPTMreaders 0.3.1
 
 - The BGS example script calls prolfqua's lowercase getter `get_plotter()`; requires prolfqua >= 1.11.0.

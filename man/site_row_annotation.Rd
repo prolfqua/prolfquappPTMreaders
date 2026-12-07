@@ -19,7 +19,7 @@ site_row_annotation(
 
 \item{config}{The analysis table annotation the reader set up.}
 
-\item{long}{The reader's long table, before `setup_analysis`.}
+\item{long}{The reader's long table, before `prolfqua::build_lfqdata()`.}
 
 \item{protein_annot}{Protein-level annotation, keyed on the protein id.}
 

@@ -19,7 +19,7 @@
 #'
 #' @param lfqdata The [prolfqua::LFQData] built by the reader.
 #' @param config The analysis table annotation the reader set up.
-#' @param long The reader's long table, before `setup_analysis`.
+#' @param long The reader's long table, before `prolfqua::build_lfqdata()`.
 #' @param protein_annot Protein-level annotation, keyed on the protein id.
 #' @param fasta_file Path to the FASTA, used when the window has to be computed.
 #' @param pattern_decoys Decoy pattern, so a window is never cut out of a
